@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDF Atlas RAG</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <main class="layout">
+      <section class="hero panel">
+        <div class="eyebrow">RAG • Embeddings • FAISS • Semantic Search</div>
+        <h1>Chat with your PDF</h1>
+        <p class="hero-copy">
+          Suba un PDF, procéselo en chunks, genere embeddings, búsquelo con
+          similitud semántica y responda con un LLM usando solo el contexto
+          recuperado.
+        </p>
+        <div class="pipeline">
+          <span>PDF</span>
+          <span>Chunks</span>
+          <span>Embeddings</span>
+          <span>FAISS</span>
+          <span>Top-k</span>
+          <span>LLM</span>
+        </div>
+        <div class="status-row">
+          <div class="status-card">
+            <span class="status-label">Estado del backend</span>
+            <strong id="backend-status">Verificando...</strong>
+          </div>
+          <div class="status-card">
+            <span class="status-label">Documento activo</span>
+            <strong id="document-status">Ninguno</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel controls">
+          <h2>1. Cargar PDF</h2>
+          <form id="upload-form" class="stack">
+            <label class="dropzone" for="pdf-file">
+              <input id="pdf-file" name="file" type="file" accept="application/pdf" />
+              <span class="dropzone-title">Arrastre o seleccione un PDF</span>
+              <span class="dropzone-copy">
+                La aplicación extrae el texto, lo divide en fragmentos y crea el
+                índice vectorial local.
+              </span>
+            </label>
+            <button id="upload-button" type="submit">Procesar documento</button>
+          </form>
+
+          <div id="upload-feedback" class="feedback muted">
+            No hay ningún documento procesado todavía.
+          </div>
+
+          <div id="document-summary" class="summary hidden">
+            <div>
+              <span class="summary-label">Archivo</span>
+              <strong id="summary-filename">-</strong>
+            </div>
+            <div>
+              <span class="summary-label">Páginas</span>
+              <strong id="summary-pages">-</strong>
+            </div>
+            <div>
+              <span class="summary-label">Chunks</span>
+              <strong id="summary-chunks">-</strong>
+            </div>
+          </div>
+
+          <h2>2. Preguntar</h2>
+          <form id="chat-form" class="stack">
+            <label class="field">
+              <span>Pregunta</span>
+              <textarea
+                id="question"
+                rows="5"
+                placeholder="Ejemplo: ¿Cuál es la idea principal del documento y en qué páginas se discute?"
+                disabled
+              ></textarea>
+            </label>
+            <div class="controls-row">
+              <label class="field compact">
+                <span>Top-k</span>
+                <input id="top-k" type="number" min="1" max="8" value="4" />
+              </label>
+              <button id="ask-button" type="submit" disabled>Preguntar al PDF</button>
+            </div>
+          </form>
+        </aside>
+
+        <section class="panel results">
+          <div class="results-header">
+            <div>
+              <h2>3. Respuesta generada</h2>
+              <p>
+                La respuesta se apoya en los chunks recuperados. Si el contexto
+                no es suficiente, el sistema responde con prudencia.
+              </p>
+            </div>
+          </div>
+
+          <div id="conversation" class="conversation">
+            <article class="message placeholder">
+              <h3>Esperando un documento</h3>
+              <p>
+                Procese un PDF para habilitar la búsqueda semántica y el flujo
+                de recuperación de contexto.
+              </p>
+            </article>
+          </div>
+
+          <div class="evidence-header">
+            <h2>4. Chunks recuperados</h2>
+            <p>Se muestran los fragmentos usados como evidencia para la respuesta.</p>
+          </div>
+          <div id="retrieved-chunks" class="evidence-grid">
+            <article class="chunk-card placeholder">
+              <h3>Sin resultados todavía</h3>
+              <p>
+                Aquí aparecerán los top-k fragmentos recuperados con sus páginas
+                y puntajes de similitud.
+              </p>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
