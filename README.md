@@ -1,3 +1,4 @@
+
 # PDF Atlas RAG
 
 Aplicación web tipo **Chat with your PDF** construida con `FastAPI + HTML/CSS/JS`, orientada a demostrar de forma práctica un pipeline completo de retrieval:
@@ -191,3 +192,5 @@ Puede ajustar el comportamiento del pipeline desde `.env`:
 - agregar citas por página dentro de la respuesta;
 - persistir historial de conversaciones;
 - permitir reemplazar OpenAI por otros proveedores de embeddings o LLM.
+
+
